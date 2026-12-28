@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Producto | Ferretería Baret</title>
+    <meta name="description" content="Consulta precios, disponibilidad y especificaciones técnicas en Ferretería Baret, Los Frailes 2do.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+
+    <!-- Google Fonts: Workshop Cobalt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Commissioner:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Top Utility Bar -->
+    <div class="top-utility-bar">
+        <div class="container top-utility-inner">
+            <div class="utility-item">
+                <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                <span class="utility-address-text">C/ Simón Bolívar #18, Frailes II, Marginal Las Américas Km 10½</span>
+            </div>
+            <div class="utility-right">
+                <div class="utility-item utility-hours">
+                    <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+                    <span>Lun–Vie 8:00 AM–6:00 PM · Sáb 8:00 AM–5:00 PM</span>
+                </div>
+                <a href="tel:8095988068" class="utility-item utility-phone">
+                    <span class="material-symbols-outlined" aria-hidden="true">call</span>
+                    <span>(809) 598-8068</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Sticky Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-mark" aria-label="Ferretería Baret Inicio">
+                <span class="brand-icon-box">
+                    <span class="material-symbols-outlined" aria-hidden="true">construction</span>
+                </span>
+                <span class="brand-wordmark">
+                    <span class="w-primary">Ferretería</span>
+                    <span class="w-accent">Baret</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html" class="active">Productos</a>
+                <a href="servicios.html">Servicios</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" id="open-cart-btn" class="cart-btn" aria-label="Abrir carrito de compras">
+                    <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+                    <span class="cart-label-text">Carrito</span>
+                    <span class="cart-count-badge" id="cart-count" role="status">0</span>
+                </button>
+                <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+                    <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="product-detail-root">
+        <!-- Breadcrumb Bar -->
+        <div class="breadcrumb-bar">
+            <div class="container breadcrumb-inner">
+                <nav aria-label="Ruta de navegación" class="breadcrumb-trail">
+                    <a href="index.html">Inicio</a>
+                    <span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">chevron_right</span>
+                    <a href="productos.html">Productos</a>
+                    <span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">chevron_right</span>
+                    <span class="current" id="breadcrumb-product-name">Producto</span>
+                </nav>
+                <a href="productos.html" class="breadcrumb-back">
+                    <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">arrow_back</span>
+                    <span>Volver al catálogo</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Product Detail Main Section -->
+        <section class="section-padding bg-white border-b">
+            <div class="container detail-grid">
+                <!-- Left Gallery -->
+                <div class="detail-gallery">
+                    <div class="detail-main-image">
+                        <img id="main-product-img" src="img/fregadero.png" alt="Producto Ferretería Baret">
+                        <div class="card-badges">
+                            <span id="detail-offer-badge" class="badge badge-offer" hidden>Oferta</span>
+                        </div>
+                    </div>
+                    <div id="detail-thumbs" class="detail-thumbs" hidden></div>
+                </div>
+
+                <!-- Right Info & Actions -->
+                <div class="detail-info">
+                    <div class="detail-meta-row">
+                        <span class="section-eyebrow eyebrow-cobalt" id="detail-category">Categoría</span>
+                        <span class="detail-sku" id="detail-sku">SKU: ---</span>
+                        <span class="badge badge-success">Disponible en tienda</span>
+                    </div>
+
+                    <h1 class="detail-title" id="detail-title">Cargando producto...</h1>
+                    <p class="detail-description" id="detail-description"></p>
+
+                    <div class="detail-price-box">
+                        <div class="price-block">
+                            <span class="detail-price-main" id="detail-price-main">$0.00</span>
+                            <span class="price-original" id="detail-price-original" hidden>$0.00</span>
+                        </div>
+                        <span class="badge badge-amber-soft" id="detail-savings-badge" hidden>Ahorras $0.00</span>
+                    </div>
+
+                    <div class="detail-purchase-row">
+                        <div class="qty-control">
+                            <button type="button" id="qty-minus" aria-label="Disminuir cantidad">
+                                <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">remove</span>
+                            </button>
+                            <span id="qty-value">1</span>
+                            <button type="button" id="qty-plus" aria-label="Aumentar cantidad">
+                                <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">add</span>
+                            </button>
+                        </div>
+
+                        <button type="button" id="detail-add-btn" class="btn btn-primary btn-lg add-to-cart" style="flex:1;">
+                            <span class="material-symbols-outlined" style="font-size:19px;" aria-hidden="true">add_shopping_cart</span>
+                            <span>Añadir al carrito</span>
+                        </button>
+                    </div>
+
+                    <a id="detail-wa-btn" href="https://wa.me/18095988068" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg w-100">
+                        <span class="material-symbols-outlined" style="font-size:19px;" aria-hidden="true">chat</span>
+                        <span>Cotizar por WhatsApp</span>
+                    </a>
+
+                    <div class="detail-fulfillment">
+                        <div class="fulfillment-item">
+                            <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+                            <div>
+                                <strong>Retiro en tienda</strong>
+                                <span>Listo hoy en Frailes II</span>
+                            </div>
+                        </div>
+                        <div class="fulfillment-item">
+                            <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+                            <div>
+                                <strong>Envío a la zona</strong>
+                                <span>Entrega rápida disponible</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabbed Specifications -->
+        <section class="section-padding border-b">
+            <div class="container">
+                <div class="tabs-row" role="tablist" aria-label="Detalles del producto">
+                    <button type="button" role="tab" id="spec-tab-1" class="tab-pill spec-tab active" aria-selected="true" aria-controls="spec-panel-1">Especificaciones técnicas</button>
+                    <button type="button" role="tab" id="spec-tab-2" class="tab-pill spec-tab" aria-selected="false" aria-controls="spec-panel-2">Qué incluye</button>
+                    <button type="button" role="tab" id="spec-tab-3" class="tab-pill spec-tab" aria-selected="false" aria-controls="spec-panel-3">Garantía y devoluciones</button>
+                </div>
+
+                <div id="spec-panel-1" role="tabpanel" aria-labelledby="spec-tab-1" class="spec-panel">
+                    <dl class="spec-dl" id="detail-specs-dl"></dl>
+                </div>
+
+                <div id="spec-panel-2" role="tabpanel" aria-labelledby="spec-tab-2" class="spec-panel" hidden>
+                    <ul id="detail-includes-list" style="list-style:none;"></ul>
+                </div>
+
+                <div id="spec-panel-3" role="tabpanel" aria-labelledby="spec-tab-3" class="spec-panel" hidden>
+                    <p style="color:var(--on-surface-variant); max-width:65ch; line-height:22px;">
+                        Todos nuestros productos cuentan con garantía de compra 100% segura y devolución hasta 30 días presentando tu factura original en Ferretería Baret (C/ Simón Bolívar #18, Frailes II).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Related Products -->
+        <section class="section-padding bg-low">
+            <div class="container">
+                <div class="section-header-row no-border">
+                    <h2 class="section-heading">Completa tu instalación</h2>
+                    <a href="productos.html" style="font-weight:600; color:var(--primary);">Ver todo el catálogo</a>
+                </div>
+                <div class="product-grid cols-3" id="related-products-grid">
+                    <!-- Dinámico -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contacto" class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="brand-mark" style="margin-bottom:12px;">
+                        <span class="brand-wordmark inverse">
+                            <span class="w-primary">Ferretería</span>
+                            <span class="w-accent">Baret</span>
+                        </span>
+                    </a>
+                    <p>Tu socio confiable en materiales y herramientas de construcción, proporcionando soluciones de plomería y entregas a domicilio oportunas.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="servicios.html">Servicios</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li>C/ Simón Bolívar #18, 101 Frailes II, Barrio Nuevo, Marginal Las Américas, Km 10½</li>
+                        <li><a href="tel:8095988068" class="footer-phone">(809) 598-8068</a></li>
+                        <li><a href="mailto:ventas@ferreteriabaret.com">ventas@ferreteriabaret.com</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Horario</h3>
+                    <ul>
+                        <li>Lunes - Viernes: 8:00 AM - 6:00 PM</li>
+                        <li>Sábados: 8:00 AM - 5:00 PM</li>
+                        <li>Domingos: Cerrado</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Ferretería Baret. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-sidebar" id="cart-sidebar" aria-label="Carrito de compras">
+        <div class="cart-header">
+            <h2>Tu Carrito</h2>
+            <button type="button" class="close-cart" id="close-cart" aria-label="Cerrar carrito">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <div class="empty-cart-msg">
+                <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+                <span>Tu carrito está vacío</span>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <div class="checkout-form" id="checkout-form" style="display:none;">
+                <input type="text" id="checkout-nombre" class="form-control" placeholder="Nombre *" maxlength="80" autocomplete="given-name">
+                <input type="text" id="checkout-apellido" class="form-control" placeholder="Apellido *" maxlength="80" autocomplete="family-name">
+                <input type="tel" id="checkout-telefono" class="form-control" placeholder="Teléfono *" maxlength="30" autocomplete="tel">
+            </div>
+            <p class="pickup-notice">
+                <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+                <span>Retiro <strong>presencial</strong> en tienda únicamente</span>
+            </p>
+            <div class="checkout-buttons">
+                <button type="button" class="btn btn-cotizar" id="btn-cotizar">Cotizar</button>
+                <button type="button" class="btn btn-factura" id="btn-factura">Factura</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Floating WhatsApp Widget -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/18095988068" target="_blank" rel="noopener noreferrer" class="whatsapp-btn" aria-label="Chat en WhatsApp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/security.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

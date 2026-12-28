@@ -3,146 +3,262 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de Administración | Ferretería Baret</title>
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Acceso Administrativo | Ferretería Baret</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Google Fonts: Workshop Cobalt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Commissioner:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .admin-nav { display: flex; gap: 15px; margin-bottom: 20px; }
-        .admin-tab { cursor: pointer; padding: 10px 20px; border-radius: var(--border-radius); font-weight: 600; background: var(--bg-light); transition: all 0.3s; color: var(--text-muted); }
-        .admin-tab:hover { background: #e5e7eb; }
-        .admin-tab.active { background: var(--primary-blue); color: white; }
-        .admin-section { display: none; }
-        .admin-section.active { display: block; }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
-        .form-control { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-family: inherit; }
-        .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; box-shadow: var(--shadow-soft); border-radius: var(--border-radius); overflow: hidden;}
-        .data-table th, .data-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--border-color); }
-        .data-table th { background: var(--bg-light); font-weight: 700; }
-        .action-btn { background: none; border: none; cursor: pointer; font-size: 1.1rem; margin-right: 10px; transition: color 0.3s; }
-        .btn-edit { color: var(--accent-blue); }
-        .btn-delete { color: #EF4444; }
-        .admin-layout { padding-top: 100px; min-height: 80vh; padding-bottom: 50px;}
-        #login-section { max-width: 400px; margin: 50px auto; background: white; padding: 40px; border-radius: var(--border-radius); box-shadow: var(--shadow-soft); border-top: 5px solid var(--primary-blue); }
-        #dashboard-section { display: none; }
-        .header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;}
-    </style>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="background-light">
-    <header class="navbar" style="top: 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); padding: 15px 0;">
-        <div class="container nav-content">
-            <a href="index.html" class="logo">
-                <i class="fa-solid fa-hammer"></i>
-                Ferretería <span>Baret</span> <span style="font-size: 0.8em; color: var(--text-muted); font-weight: 400; margin-left: 10px;">| Admin</span>
+<body class="admin-body">
+
+    <!-- Admin Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-mark" aria-label="Ferretería Baret">
+                <span class="brand-icon-box">
+                    <span class="material-symbols-outlined" aria-hidden="true">construction</span>
+                </span>
+                <span class="brand-wordmark">
+                    <span class="w-primary">Ferretería</span>
+                    <span class="w-accent">Baret</span>
+                </span>
+                <span class="badge badge-cobalt-soft" style="margin-left:6px;">Admin</span>
             </a>
-            <div class="nav-links" style="display:flex;">
-                <a href="index.html" style="color:var(--text-main); display:flex; align-items:center; gap:8px;"><i class="fa-solid fa-arrow-left"></i> Volver a la tienda</a>
+
+            <div class="header-actions">
+                <span class="badge badge-success" id="conn-status-badge" style="display:none;">
+                    <span class="material-symbols-outlined" style="font-size:14px;" aria-hidden="true">lock</span>
+                    <span id="conn-status-text">Sesión protegida</span>
+                </span>
+                <a href="index.html" class="btn btn-outline btn-sm">
+                    <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">arrow_back</span>
+                    <span class="cart-label-text">Volver a la tienda</span>
+                </a>
             </div>
         </div>
     </header>
 
-    <main class="container admin-layout">
-        <!-- Login -->
-        <div id="login-section">
-            <div style="text-align: center; margin-bottom: 20px;">
-                <i class="fa-solid fa-shield-halved fa-3x" style="color: var(--primary-blue); margin-bottom: 15px;"></i>
-                <h2>Acceso Administrador</h2>
-                <p style="color: var(--text-muted); font-size: 0.9em; margin-top: 5px;">Por defecto: admin / admin</p>
+    <!-- LOGIN SECTION -->
+    <main id="login-section" class="admin-login-wrap">
+        <div class="admin-login-card">
+            <div class="admin-login-head">
+                <div class="admin-login-icon">
+                    <span class="material-symbols-outlined" aria-hidden="true">shield_lock</span>
+                </div>
+                <h1>Panel Administrativo</h1>
+                <p>Ingresa tus credenciales autorizadas para gestionar la tienda.</p>
             </div>
-            
-            <form id="form-login">
+
+            <form id="form-login" autocomplete="off">
                 <div class="form-group">
-                    <label>Usuario</label>
-                    <input type="text" id="login-user" class="form-control" placeholder="Ingresa tu usuario" required>
+                    <label for="login-user">Correo o Usuario</label>
+                    <input type="text" id="login-user" class="form-control" placeholder="tu@correo.com o usuario" maxlength="120" autocomplete="username" required>
                 </div>
                 <div class="form-group">
-                    <label>Contraseña</label>
-                    <input type="password" id="login-pass" class="form-control" placeholder="••••••••" required>
+                    <label for="login-pass">Contraseña</label>
+                    <div class="password-field-wrap">
+                        <input type="password" id="login-pass" class="form-control" placeholder="••••••••••••" maxlength="128" autocomplete="current-password" required>
+                        <button type="button" id="toggle-login-pass" class="password-toggle-btn" aria-label="Mostrar u ocultar contraseña">
+                            <span class="material-symbols-outlined" style="font-size:19px;" aria-hidden="true">visibility</span>
+                        </button>
+                    </div>
                 </div>
-                <button type="submit" class="btn btn-primary w-100" style="width:100%; margin-top: 10px;">Iniciar Sesión</button>
-                <p id="login-error" style="color:#EF4444; font-size:0.9rem; margin-top:10px; text-align:center; display:none;">Usuario o contraseña incorrectos</p>
+
+                <button type="submit" id="btn-login-submit" class="btn btn-primary btn-lg w-100" style="margin-top:8px;">
+                    <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">login</span>
+                    <span>Iniciar Sesión</span>
+                </button>
+
+                <div id="login-error" class="alert-box alert-error" style="display:none; margin-top:14px;" role="alert">
+                    <span class="material-symbols-outlined" aria-hidden="true">error</span>
+                    <span id="login-error-text">Credenciales incorrectas.</span>
+                </div>
+
+                <div id="login-lockout" class="alert-box alert-warning" style="display:none; margin-top:14px;" role="alert">
+                    <span class="material-symbols-outlined" aria-hidden="true">timer</span>
+                    <span id="login-lockout-text">Demasiados intentos fallidos.</span>
+                </div>
             </form>
+
+            <div class="security-footnote">
+                <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+                <span>Protegido con cifrado PBKDF2-SHA256 y control anti fuerza bruta</span>
+            </div>
         </div>
+    </main>
 
-        <!-- Dashboard -->
-        <div id="dashboard-section">
-            <div class="header-actions">
+    <!-- DASHBOARD SECTION -->
+    <main id="dashboard-section" class="admin-main" style="display:none;">
+        <div class="container">
+
+            <!-- Top Row -->
+            <div class="admin-topbar-row">
                 <div>
-                    <h2>Panel de Control</h2>
-                    <p style="color: var(--text-muted);">Bienvenido, <span id="current-admin-name" style="font-weight: 600;">Admin</span></p>
+                    <span class="section-eyebrow eyebrow-cobalt">Gestión de tienda</span>
+                    <h1 class="section-heading">Panel de Control</h1>
+                    <p class="section-subtitle">
+                        Sesión activa: <strong id="current-admin-name">Administrador</strong>
+                        <span id="auth-mode-badge" class="badge badge-neutral" style="margin-left:6px;">Local PBKDF2</span>
+                    </p>
                 </div>
-                <button class="btn btn-outline" id="btn-logout" style="color:var(--text-main); border-color:var(--text-main); padding: 8px 15px; font-size:0.9rem;"><i class="fa-solid fa-right-from-bracket"></i> Salir</button>
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <span class="badge badge-amber-soft" id="session-timer-badge" title="Cierre automático por inactividad">
+                        <span class="material-symbols-outlined" style="font-size:14px;" aria-hidden="true">schedule</span>
+                        <span id="session-timer-text">Expira en 30m</span>
+                    </span>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-logout">
+                        <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">logout</span>
+                        <span>Cerrar Sesión</span>
+                    </button>
+                </div>
             </div>
 
-            <div class="admin-nav">
-                <div class="admin-tab active" data-target="sec-productos"><i class="fa-solid fa-box-open"></i> Productos</div>
-                <div class="admin-tab" data-target="sec-inventario"><i class="fa-solid fa-warehouse"></i> Inventario</div>
-                <div class="admin-tab" data-target="sec-marcas"><i class="fa-solid fa-tags"></i> Marcas</div>
-                <div class="admin-tab" data-target="sec-admins"><i class="fa-solid fa-users-gear"></i> Administradores</div>
+            <!-- Security notice when running local fallback -->
+            <div id="local-auth-banner" class="alert-box alert-warning" style="margin-bottom:20px; display:none;">
+                <span class="material-symbols-outlined" aria-hidden="true">shield</span>
+                <span>
+                    <strong>Recomendación de seguridad:</strong> Iniciaste sesión con el respaldo local cifrado. Para protección máxima contra hackeos en internet, crea tu usuario en <strong>Supabase Auth</strong> y ejecuta el archivo <code>sql/supabase-security.sql</code> en tu proyecto de Supabase (ver pestaña <strong>Seguridad</strong>).
+                </span>
             </div>
 
-            <!-- Manage Products -->
-            <div id="sec-productos" class="admin-section active">
-                <div style="display:flex; gap: 30px; flex-wrap: wrap; align-items: flex-start;">
-                    <div style="flex: 1; min-width: 300px; background:white; padding:25px; border-radius:var(--border-radius); box-shadow:var(--shadow-soft);">
-                        <h3 id="product-form-title" style="margin-bottom:20px; border-bottom: 1px solid var(--border-color); padding-bottom:10px;">Añadir Nuevo Producto</h3>
+            <!-- KPI Cards -->
+            <div class="admin-kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span></div>
+                    <div>
+                        <div class="kpi-label">Productos</div>
+                        <div class="kpi-value" id="kpi-products">0</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon amber"><span class="material-symbols-outlined" aria-hidden="true">local_offer</span></div>
+                    <div>
+                        <div class="kpi-label">En Oferta</div>
+                        <div class="kpi-value" id="kpi-offers">0</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon"><span class="material-symbols-outlined" aria-hidden="true">warehouse</span></div>
+                    <div>
+                        <div class="kpi-label">Inventario Local</div>
+                        <div class="kpi-value" id="kpi-inventory">0</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon green"><span class="material-symbols-outlined" aria-hidden="true">sell</span></div>
+                    <div>
+                        <div class="kpi-label">Marcas</div>
+                        <div class="kpi-value" id="kpi-brands">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="admin-tabs" role="tablist" aria-label="Secciones del panel">
+                <button type="button" class="admin-tab active" data-target="sec-productos" role="tab" aria-selected="true">
+                    <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">inventory_2</span>
+                    <span>Productos</span>
+                </button>
+                <button type="button" class="admin-tab" data-target="sec-inventario" role="tab" aria-selected="false">
+                    <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">warehouse</span>
+                    <span>Inventario</span>
+                </button>
+                <button type="button" class="admin-tab" data-target="sec-marcas" role="tab" aria-selected="false">
+                    <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">sell</span>
+                    <span>Marcas</span>
+                </button>
+                <button type="button" class="admin-tab" data-target="sec-admins" role="tab" aria-selected="false">
+                    <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">admin_panel_settings</span>
+                    <span>Administradores</span>
+                </button>
+                <button type="button" class="admin-tab" data-target="sec-seguridad" role="tab" aria-selected="false">
+                    <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">security</span>
+                    <span>Seguridad</span>
+                </button>
+            </div>
+
+            <!-- SEC: PRODUCTOS -->
+            <section id="sec-productos" class="admin-section active">
+                <div class="admin-split-grid">
+                    <div class="panel-card">
+                        <h2 id="product-form-title" class="panel-card-title">Añadir Nuevo Producto</h2>
                         <form id="form-product">
                             <input type="hidden" id="prod-id">
                             <div class="form-group">
-                                <label>Nombre del Producto</label>
-                                <input type="text" id="prod-name" class="form-control" required>
+                                <label for="prod-name">Nombre del Producto *</label>
+                                <input type="text" id="prod-name" class="form-control" maxlength="120" required>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="prod-price">Precio ($) *</label>
+                                    <input type="number" id="prod-price" class="form-control font-mono" step="0.01" min="0" max="999999" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="prod-category">Categoría *</label>
+                                    <input type="text" id="prod-category" class="form-control" maxlength="60" list="category-suggestions" required>
+                                    <datalist id="category-suggestions">
+                                        <option value="Plomería"></option>
+                                        <option value="Herramientas"></option>
+                                        <option value="Pinturas"></option>
+                                        <option value="Materiales"></option>
+                                        <option value="Electricidad"></option>
+                                    </datalist>
+                                </div>
                             </div>
                             <div class="form-group">
-                                <label>Precio ($)</label>
-                                <input type="number" id="prod-price" class="form-control" step="0.01" min="0" required>
+                                <label for="prod-icon">Icono FontAwesome (respaldo si no hay imagen)</label>
+                                <input type="text" id="prod-icon" class="form-control font-mono" value="fa-box" placeholder="fa-wrench, fa-paint-roller" maxlength="40">
                             </div>
                             <div class="form-group">
-                                <label>Categoría</label>
-                                <input type="text" id="prod-category" class="form-control" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Icono (Clase Icono FontAwesome)</label>
-                                <input type="text" id="prod-icon" class="form-control" value="fa-box" placeholder="ej. fa-wrench, fa-paint-roller">
-                                <small style="color: var(--text-muted); display: block; margin-bottom: 10px;">Chequea íconos en FontAwesome Free</small>
-                            </div>
-                            <div class="form-group">
-                                <label>Imagen del Producto</label>
-                                <div style="display: flex; gap: 10px; align-items: center;">
-                                    <input type="url" id="prod-image-url" class="form-control" placeholder="https://ejemplo.com/imagen.png" style="flex: 1;">
-                                    <span style="color: var(--text-muted); font-size: 0.9rem;">o</span>
-                                    <label class="btn btn-outline" style="margin: 0; padding: 10px 15px; font-size: 0.85rem; border-color: var(--border-color); color: var(--text-main); display: flex; align-items: center; gap: 5px; cursor: pointer; background: var(--bg-light); border: 1px solid var(--border-color);">
-                                        <i class="fa-solid fa-upload"></i> Subir
-                                        <input type="file" id="prod-image-file" accept="image/*" style="display: none;">
+                                <label for="prod-image-url">Imagen del Producto (URL o archivo JPG/PNG/WebP)</label>
+                                <div class="upload-row">
+                                    <input type="url" id="prod-image-url" class="form-control" placeholder="https://ejemplo.com/imagen.png" maxlength="500" style="flex:1;">
+                                    <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                                        <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">upload</span>
+                                        <span>Subir</span>
+                                        <input type="file" id="prod-image-file" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;">
                                     </label>
                                 </div>
-                                <div id="prod-image-preview-container" style="display: none; align-items: center; gap: 10px; margin-top: 10px; background: var(--bg-light); padding: 10px; border-radius: var(--border-radius); border: 1px dashed var(--border-color);">
-                                    <img id="prod-image-preview" src="" style="height: 50px; width: 50px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border-color);">
-                                    <span id="prod-image-name" style="font-size: 0.85rem; color: var(--text-muted); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
-                                    <button type="button" id="btn-remove-prod-image" class="action-btn btn-delete" style="margin: 0; font-size: 1.1rem; padding: 5px;" title="Eliminar Imagen"><i class="fa-solid fa-trash"></i></button>
+                                <div id="prod-image-preview-container" class="upload-preview">
+                                    <img id="prod-image-preview" src="" alt="Vista previa">
+                                    <span id="prod-image-name" style="font-size:12px; color:var(--on-surface-variant); flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
+                                    <button type="button" id="btn-remove-prod-image" class="action-btn btn-delete" title="Eliminar imagen" aria-label="Eliminar imagen">
+                                        <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">delete</span>
+                                    </button>
                                 </div>
                             </div>
-                            <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin-top: 20px;">
-                                <input type="checkbox" id="prod-recommended" style="width: 18px; height: 18px;">
-                                <label for="prod-recommended" style="margin-bottom: 0;">Artículo Recomendado (Aparecerá en Destacados)</label>
+                            <div class="form-group">
+                                <label class="checkbox-row" for="prod-recommended">
+                                    <input type="checkbox" id="prod-recommended">
+                                    <span>Artículo Recomendado (Destacados)</span>
+                                </label>
                             </div>
-                            <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
-                                <input type="checkbox" id="prod-offer" style="width: 18px; height: 18px;">
-                                <label for="prod-offer" style="margin-bottom: 0;">En Oferta Especial</label>
+                            <div class="form-group">
+                                <label class="checkbox-row" for="prod-offer">
+                                    <input type="checkbox" id="prod-offer">
+                                    <span>En Oferta Especial</span>
+                                </label>
                             </div>
-                            <div class="form-group" id="offer-price-group" style="display: none;">
-                                <label>Precio de Oferta ($)</label>
-                                <input type="number" id="prod-discount-price" class="form-control" step="0.01" min="0">
+                            <div class="form-group" id="offer-price-group" style="display:none;">
+                                <label for="prod-discount-price">Precio de Oferta ($)</label>
+                                <input type="number" id="prod-discount-price" class="form-control font-mono" step="0.01" min="0" max="999999">
                             </div>
-                            <div style="display:flex; gap: 10px; margin-top:20px;">
+                            <div style="display:flex; gap:10px; margin-top:20px;">
                                 <button type="submit" class="btn btn-primary" id="btn-save-prod" style="flex:1;">Guardar Producto</button>
-                                <button type="button" class="btn btn-outline" id="btn-cancel-prod" style="display:none; color:var(--text-main); border-color:var(--border-color);">Cancelar</button>
+                                <button type="button" class="btn btn-outline" id="btn-cancel-prod" style="display:none;">Cancelar</button>
                             </div>
                         </form>
                     </div>
-                    <div style="flex: 2; min-width: 300px; overflow-x: auto;">
+
+                    <div class="table-card">
                         <table class="data-table">
                             <thead>
                                 <tr>
@@ -153,62 +269,67 @@
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody id="admin-product-list">
-                                <!-- Renderizado por JS -->
-                            </tbody>
+                            <tbody id="admin-product-list"></tbody>
                         </table>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <!-- Inventario (solo almacenamiento, sin destacados ni ofertas) -->
-            <div id="sec-inventario" class="admin-section">
-                <div style="display:flex; gap: 30px; flex-wrap: wrap; align-items: flex-start;">
-                    <div style="flex: 1; min-width: 300px; background:white; padding:25px; border-radius:var(--border-radius); box-shadow:var(--shadow-soft);">
-                        <h3 id="inv-form-title" style="margin-bottom:20px; border-bottom: 1px solid var(--border-color); padding-bottom:10px;">Agregar al Inventario</h3>
-                        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:15px; background:#EFF6FF; border:1px solid #BFDBFE; border-radius:8px; padding:10px;"><i class="fa-solid fa-info-circle" style="color:var(--accent-blue);"></i> Los productos del inventario aparecen en el catálogo sin ser marcados como recomendados u ofertas.</p>
+            <!-- SEC: INVENTARIO -->
+            <section id="sec-inventario" class="admin-section">
+                <div class="admin-split-grid">
+                    <div class="panel-card">
+                        <h2 id="inv-form-title" class="panel-card-title">Agregar al Inventario</h2>
+                        <div class="alert-box alert-info" style="margin-bottom:16px;">
+                            <span class="material-symbols-outlined" aria-hidden="true">info</span>
+                            <span>Los productos del inventario aparecen en el catálogo sin marcarse como recomendados ni ofertas.</span>
+                        </div>
                         <form id="form-inventario">
                             <input type="hidden" id="inv-id">
                             <div class="form-group">
-                                <label>Nombre del Producto</label>
-                                <input type="text" id="inv-name" class="form-control" required>
+                                <label for="inv-name">Nombre del Producto *</label>
+                                <input type="text" id="inv-name" class="form-control" maxlength="120" required>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="inv-price">Precio ($) *</label>
+                                    <input type="number" id="inv-price" class="form-control font-mono" step="0.01" min="0" max="999999" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="inv-category">Categoría *</label>
+                                    <input type="text" id="inv-category" class="form-control" maxlength="60" list="category-suggestions" required>
+                                </div>
                             </div>
                             <div class="form-group">
-                                <label>Precio ($)</label>
-                                <input type="number" id="inv-price" class="form-control" step="0.01" min="0" required>
+                                <label for="inv-icon">Icono FontAwesome</label>
+                                <input type="text" id="inv-icon" class="form-control font-mono" value="fa-box" placeholder="fa-wrench" maxlength="40">
                             </div>
                             <div class="form-group">
-                                <label>Categoría</label>
-                                <input type="text" id="inv-category" class="form-control" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Icono (FontAwesome)</label>
-                                <input type="text" id="inv-icon" class="form-control" value="fa-box" placeholder="ej. fa-wrench, fa-paint-roller">
-                                <small style="color: var(--text-muted); display: block; margin-top:4px;">Chequea íconos en FontAwesome Free</small>
-                            </div>
-                            <div class="form-group">
-                                <label>Imagen del Producto</label>
-                                <div style="display: flex; gap: 10px; align-items: center;">
-                                    <input type="url" id="inv-image-url" class="form-control" placeholder="https://ejemplo.com/imagen.png" style="flex: 1;">
-                                    <span style="color: var(--text-muted); font-size: 0.9rem;">o</span>
-                                    <label class="btn btn-outline" style="margin: 0; padding: 10px 15px; font-size: 0.85rem; border-color: var(--border-color); color: var(--text-main); display: flex; align-items: center; gap: 5px; cursor: pointer; background: var(--bg-light); border: 1px solid var(--border-color);">
-                                        <i class="fa-solid fa-upload"></i> Subir
-                                        <input type="file" id="inv-image-file" accept="image/*" style="display: none;">
+                                <label for="inv-image-url">Imagen del Producto</label>
+                                <div class="upload-row">
+                                    <input type="url" id="inv-image-url" class="form-control" placeholder="https://ejemplo.com/imagen.png" maxlength="500" style="flex:1;">
+                                    <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                                        <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">upload</span>
+                                        <span>Subir</span>
+                                        <input type="file" id="inv-image-file" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;">
                                     </label>
                                 </div>
-                                <div id="inv-image-preview-container" style="display: none; align-items: center; gap: 10px; margin-top: 10px; background: var(--bg-light); padding: 10px; border-radius: var(--border-radius); border: 1px dashed var(--border-color);">
-                                    <img id="inv-image-preview" src="" style="height: 50px; width: 50px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border-color);">
-                                    <span id="inv-image-name" style="font-size: 0.85rem; color: var(--text-muted); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
-                                    <button type="button" id="btn-remove-inv-image" class="action-btn btn-delete" style="margin: 0; font-size: 1.1rem; padding: 5px;" title="Eliminar Imagen"><i class="fa-solid fa-trash"></i></button>
+                                <div id="inv-image-preview-container" class="upload-preview">
+                                    <img id="inv-image-preview" src="" alt="Vista previa">
+                                    <span id="inv-image-name" style="font-size:12px; color:var(--on-surface-variant); flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
+                                    <button type="button" id="btn-remove-inv-image" class="action-btn btn-delete" title="Eliminar imagen" aria-label="Eliminar imagen">
+                                        <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">delete</span>
+                                    </button>
                                 </div>
                             </div>
-                            <div style="display:flex; gap: 10px; margin-top:20px;">
+                            <div style="display:flex; gap:10px; margin-top:20px;">
                                 <button type="submit" class="btn btn-primary" id="btn-save-inv" style="flex:1;">Guardar en Inventario</button>
-                                <button type="button" class="btn btn-outline" id="btn-cancel-inv" style="display:none; color:var(--text-main); border-color:var(--border-color);">Cancelar</button>
+                                <button type="button" class="btn btn-outline" id="btn-cancel-inv" style="display:none;">Cancelar</button>
                             </div>
                         </form>
                     </div>
-                    <div style="flex: 2; min-width: 300px; overflow-x: auto;">
+
+                    <div class="table-card">
                         <table class="data-table">
                             <thead>
                                 <tr>
@@ -219,48 +340,49 @@
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody id="admin-inventory-list">
-                                <!-- Renderizado por JS -->
-                            </tbody>
+                            <tbody id="admin-inventory-list"></tbody>
                         </table>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <!-- Manage Brands -->
-            <div id="sec-marcas" class="admin-section">
-                <div style="display:flex; gap: 30px; flex-wrap: wrap; align-items: flex-start;">
-                    <div style="flex: 1; min-width: 300px; background:white; padding:25px; border-radius:var(--border-radius); box-shadow:var(--shadow-soft);">
-                        <h3 style="margin-bottom:20px; border-bottom: 1px solid var(--border-color); padding-bottom:10px;">Añadir Marca</h3>
+            <!-- SEC: MARCAS -->
+            <section id="sec-marcas" class="admin-section">
+                <div class="admin-split-grid">
+                    <div class="panel-card">
+                        <h2 id="brand-form-title" class="panel-card-title">Añadir Marca</h2>
                         <form id="form-brand">
                             <input type="hidden" id="brand-id">
                             <div class="form-group">
-                                <label>Nombre de la Marca</label>
-                                <input type="text" id="brand-name" class="form-control" required>
+                                <label for="brand-name">Nombre de la Marca *</label>
+                                <input type="text" id="brand-name" class="form-control" maxlength="80" required>
                             </div>
                             <div class="form-group">
-                                <label>Logo de la Marca</label>
-                                <div style="display: flex; gap: 10px; align-items: center;">
-                                    <input type="url" id="brand-logo" class="form-control" placeholder="https://ejemplo.com/logo.png" style="flex: 1;">
-                                    <span style="color: var(--text-muted); font-size: 0.9rem;">o</span>
-                                    <label class="btn btn-outline" style="margin: 0; padding: 10px 15px; font-size: 0.85rem; border-color: var(--border-color); color: var(--text-main); display: flex; align-items: center; gap: 5px; cursor: pointer; background: var(--bg-light); border: 1px solid var(--border-color);">
-                                        <i class="fa-solid fa-upload"></i> Subir
-                                        <input type="file" id="brand-logo-file" accept="image/*" style="display: none;">
+                                <label for="brand-logo">Logo de la Marca</label>
+                                <div class="upload-row">
+                                    <input type="url" id="brand-logo" class="form-control" placeholder="https://ejemplo.com/logo.png" maxlength="500" style="flex:1;">
+                                    <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                                        <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">upload</span>
+                                        <span>Subir</span>
+                                        <input type="file" id="brand-logo-file" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;">
                                     </label>
                                 </div>
-                                <div id="brand-logo-preview-container" style="display: none; align-items: center; gap: 10px; margin-top: 10px; background: var(--bg-light); padding: 10px; border-radius: var(--border-radius); border: 1px dashed var(--border-color);">
-                                    <img id="brand-logo-preview" src="" style="height: 40px; max-width: 80px; object-fit: contain; border-radius: 4px; border: 1px solid var(--border-color);">
-                                    <span id="brand-logo-name" style="font-size: 0.85rem; color: var(--text-muted); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
-                                    <button type="button" id="btn-remove-brand-logo" class="action-btn btn-delete" style="margin: 0; font-size: 1.1rem; padding: 5px;" title="Eliminar Logo"><i class="fa-solid fa-trash"></i></button>
+                                <div id="brand-logo-preview-container" class="upload-preview">
+                                    <img id="brand-logo-preview" src="" alt="Vista previa" style="object-fit:contain;">
+                                    <span id="brand-logo-name" style="font-size:12px; color:var(--on-surface-variant); flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
+                                    <button type="button" id="btn-remove-brand-logo" class="action-btn btn-delete" title="Eliminar logo" aria-label="Eliminar logo">
+                                        <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">delete</span>
+                                    </button>
                                 </div>
                             </div>
-                            <div style="display:flex; gap: 10px; margin-top:20px;">
+                            <div style="display:flex; gap:10px; margin-top:20px;">
                                 <button type="submit" class="btn btn-primary" id="btn-save-brand" style="flex:1;">Guardar Marca</button>
-                                <button type="button" class="btn btn-outline" id="btn-cancel-brand" style="display:none; color:var(--text-main); border-color:var(--border-color);">Cancelar</button>
+                                <button type="button" class="btn btn-outline" id="btn-cancel-brand" style="display:none;">Cancelar</button>
                             </div>
                         </form>
                     </div>
-                    <div style="flex: 2; min-width: 300px; overflow-x: auto;">
+
+                    <div class="table-card">
                         <table class="data-table">
                             <thead>
                                 <tr>
@@ -268,56 +390,115 @@
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody id="admin-brand-list">
-                                <!-- Renderizado por JS -->
-                            </tbody>
+                            <tbody id="admin-brand-list"></tbody>
                         </table>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <!-- Manage Admins -->
-            <div id="sec-admins" class="admin-section">
-                <div style="display:flex; gap: 30px; flex-wrap: wrap; align-items: flex-start;">
-                    <div style="flex: 1; min-width: 300px; background:white; padding:25px; border-radius:var(--border-radius); box-shadow:var(--shadow-soft);">
-                        <h3 style="margin-bottom:20px; border-bottom: 1px solid var(--border-color); padding-bottom:10px;">Añadir Administrador</h3>
+            <!-- SEC: ADMINISTRADORES -->
+            <section id="sec-admins" class="admin-section">
+                <div class="admin-split-grid">
+                    <div class="panel-card">
+                        <h2 class="panel-card-title">Añadir Administrador Local</h2>
                         <form id="form-admin">
                             <div class="form-group">
-                                <label>Nombre Completo</label>
-                                <input type="text" id="adm-name" class="form-control" required>
+                                <label for="adm-name">Nombre Completo *</label>
+                                <input type="text" id="adm-name" class="form-control" maxlength="100" required>
                             </div>
                             <div class="form-group">
-                                <label>Usuario</label>
-                                <input type="text" id="adm-user" class="form-control" required>
+                                <label for="adm-user">Usuario *</label>
+                                <input type="text" id="adm-user" class="form-control font-mono" maxlength="50" pattern="[a-zA-Z0-9._-]{4,50}" title="4 a 50 caracteres: letras, números, punto, guión o guión bajo" required>
                             </div>
                             <div class="form-group">
-                                <label>Contraseña</label>
-                                <input type="password" id="adm-pass" class="form-control" required>
+                                <label for="adm-pass">Contraseña Segura *</label>
+                                <input type="password" id="adm-pass" class="form-control" maxlength="128" placeholder="Mínimo 10 caracteres, mayús, número y símbolo" required>
+                                <small class="text-muted" id="adm-pass-hint" style="font-size:12px;">Se almacena cifrada con PBKDF2-SHA256 (100,000 iteraciones).</small>
                             </div>
-                            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">Crear Administrador</button>
+                            <button type="submit" class="btn btn-primary w-100">Crear Administrador</button>
                         </form>
                     </div>
-                    <div style="flex: 2; min-width: 300px; overflow-x: auto;">
+
+                    <div class="table-card">
                         <table class="data-table">
                             <thead>
                                 <tr>
                                     <th>Nombre</th>
                                     <th>Usuario</th>
+                                    <th>Cifrado</th>
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody id="admin-user-list">
-                                <!-- Renderizado por JS -->
-                            </tbody>
+                            <tbody id="admin-user-list"></tbody>
                         </table>
                     </div>
                 </div>
-            </div>
+            </section>
+
+            <!-- SEC: SEGURIDAD -->
+            <section id="sec-seguridad" class="admin-section">
+                <div class="admin-split-grid">
+                    <div class="panel-card">
+                        <h2 class="panel-card-title">Cambiar Mi Contraseña</h2>
+                        <form id="form-change-pass">
+                            <div class="form-group">
+                                <label for="chg-current-pass">Contraseña Actual *</label>
+                                <input type="password" id="chg-current-pass" class="form-control" maxlength="128" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="chg-new-pass">Nueva Contraseña *</label>
+                                <input type="password" id="chg-new-pass" class="form-control" maxlength="128" placeholder="Mínimo 10 caracteres" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="chg-confirm-pass">Confirmar Nueva Contraseña *</label>
+                                <input type="password" id="chg-confirm-pass" class="form-control" maxlength="128" required>
+                            </div>
+                            <button type="submit" class="btn btn-secondary w-100">Actualizar Contraseña</button>
+                            <div id="chg-pass-msg" class="alert-box alert-success" style="display:none; margin-top:12px;"></div>
+                        </form>
+                    </div>
+
+                    <div class="panel-card">
+                        <h2 class="panel-card-title">Estado de Seguridad de la Página</h2>
+                        <ul class="security-checklist">
+                            <li>
+                                <span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span>
+                                <div><strong>Sin credenciales por defecto:</strong> Se eliminó <code>admin / admin</code> y se ocultó el enlace de administración del menú público.</div>
+                            </li>
+                            <li>
+                                <span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span>
+                                <div><strong>Cifrado PBKDF2-SHA256:</strong> Todas las contraseñas locales se guardan con sal aleatoria y 100,000 iteraciones (nunca en texto plano).</div>
+                            </li>
+                            <li>
+                                <span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span>
+                                <div><strong>Protección Anti Fuerza Bruta:</strong> Tras 5 intentos fallidos el acceso se bloquea automáticamente durante 5 minutos.</div>
+                            </li>
+                            <li>
+                                <span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span>
+                                <div><strong>Defensa Anti-XSS y Validación:</strong> Todos los datos se escapan antes de renderizarse y se bloquean imágenes SVG y esquemas peligrosos.</div>
+                            </li>
+                            <li>
+                                <span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span>
+                                <div><strong>Cabeceras HTTP en Vercel:</strong> <code>vercel.json</code> incluye CSP, HSTS, <code>X-Frame-Options: DENY</code>, <code>nosniff</code> y bloqueo de indexación en <code>/admin</code>.</div>
+                            </li>
+                            <li>
+                                <span class="material-symbols-outlined text-secondary" aria-hidden="true">warning</span>
+                                <div><strong>Paso final obligatorio en Supabase:</strong> Ejecuta <code>sql/supabase-security.sql</code> en el SQL Editor de Supabase y crea tu cuenta en <em>Authentication → Users</em> para bloquear modificaciones no autorizadas a nivel de servidor (RLS).</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
         </div>
     </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-client.js"></script>
-    <script src="script.js"></script>
-    <script src="admin.js"></script>
+    <script src="js/security.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/admin.js"></script>
 </body>
 </html>

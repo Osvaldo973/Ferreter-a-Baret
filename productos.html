@@ -1,121 +1,245 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- SEO Principal -->
     <title>Catálogo de Productos y Herramientas | Ferretería Baret</title>
-    <meta name="description" content="Explora el catálogo completo de productos de Ferretería Baret en Los Frailes 2do. Herramientas, materiales de construcción, pinturas y plomería.">
-    <meta name="keywords" content="Catálogo ferretería, herramientas, materiales de construccion, plomeria, pinturas, Ferretería Baret, Los Frailes 2do">
+    <meta name="description"
+        content="Explora el catálogo completo de productos de Ferretería Baret en Los Frailes 2do. Herramientas, materiales de construcción, pinturas y plomería.">
+    <meta name="keywords"
+        content="Catálogo ferretería, herramientas, materiales de construccion, plomeria, pinturas, Ferretería Baret, Los Frailes 2do">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://ferreteriabaret.vercel.app/productos.html">
 
-    <!-- Favicon / Ícono de pestaña -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ferreteriabaret.vercel.app/productos.html">
     <meta property="og:title" content="Catálogo de Productos | Ferretería Baret">
     <meta property="og:description" content="Las mejores herramientas y materiales de construcción en Los Frailes 2do.">
-    <meta property="og:image" content="https://ferreteriabaret.vercel.app/favicon.svg">
+    <meta property="og:image" content="https://ferreteriabaret.vercel.app/img/hero-tienda.png">
 
-    <link rel="stylesheet" href="styles.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for Icons -->
+    <!-- Google Fonts: Workshop Cobalt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Commissioner:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
-    <header class="navbar" style="top: 0;">
-        <div class="container nav-content">
-            <a href="index.html" class="logo">
-                <i class="fa-solid fa-hammer"></i>
-                Ferretería <span>Baret</span>
+
+    <!-- Top Utility Bar -->
+    <div class="top-utility-bar">
+        <div class="container top-utility-inner">
+            <div class="utility-item">
+                <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                <span class="utility-address-text">C/ Simón Bolívar #18, Frailes II, Marginal Las Américas Km 10½</span>
+            </div>
+            <div class="utility-right">
+                <div class="utility-item utility-hours">
+                    <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+                    <span>Lun–Vie 8:00 AM–6:00 PM · Sáb 8:00 AM–5:00 PM</span>
+                </div>
+                <a href="tel:8095988068" class="utility-item utility-phone">
+                    <span class="material-symbols-outlined" aria-hidden="true">call</span>
+                    <span>(809) 598-8068</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Sticky Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-mark" aria-label="Ferretería Baret Inicio">
+                <span class="brand-icon-box">
+                    <span class="material-symbols-outlined" aria-hidden="true">construction</span>
+                </span>
+                <span class="brand-wordmark">
+                    <span class="w-primary">Ferretería</span>
+                    <span class="w-accent">Baret</span>
+                </span>
             </a>
-            <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-            <nav class="nav-links" id="nav-links">
+
+            <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
                 <a href="index.html">Inicio</a>
                 <a href="productos.html" class="active">Productos</a>
                 <a href="servicios.html">Servicios</a>
                 <a href="nosotros.html">Nosotros</a>
                 <a href="#contacto">Contacto</a>
             </nav>
-            <div class="cart-icon">
-                <i class="fa-solid fa-cart-shopping"></i>
-                <span class="cart-count" id="cart-count">0</span>
+
+            <div class="header-actions">
+                <button type="button" id="open-cart-btn" class="cart-btn" aria-label="Abrir carrito de compras">
+                    <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+                    <span class="cart-label-text">Carrito</span>
+                    <span class="cart-count-badge" id="cart-count" role="status">0</span>
+                </button>
+                <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú"
+                    aria-expanded="false" aria-controls="nav-links">
+                    <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+                </button>
             </div>
         </div>
     </header>
 
     <main>
-        <section class="page-banner">
-            <div class="container">
-                <h1>Catálogo de Productos</h1>
-                <p>Encuentra herramientas profesionales, plomería de calidad, pinturas y los materiales que necesitas para tus proyectos.</p>
+        <!-- Catalog Header & Search Bar -->
+        <section class="catalog-header">
+            <div class="container catalog-header-inner">
+                <div class="section-header-titles">
+                    <span class="section-eyebrow">Inventario disponible en tienda</span>
+                    <h1 class="section-heading">Catálogo de Productos</h1>
+                    <p class="section-subtitle">Encuentra herramientas, plomería, pinturas y materiales de construcción
+                        con retiro en Frailes II o envío a la zona.</p>
+                </div>
+
+                <div class="catalog-header-controls">
+                    <div class="search-box">
+                        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                        <input type="search" id="search-input" placeholder="Buscar producto o marca..."
+                            aria-label="Buscar productos" maxlength="100">
+                    </div>
+
+                    <select id="sort-select" class="sort-select" aria-label="Ordenar productos">
+                        <option value="featured">Más relevantes</option>
+                        <option value="price-asc">Menor precio</option>
+                        <option value="price-desc">Mayor precio</option>
+                        <option value="offers">Ofertas primero</option>
+                    </select>
+                </div>
             </div>
         </section>
 
-        <section class="products-catalog section-padding background-light">
-            <div class="container">
-                <!-- Buscador e Filtros estilo Ferremix/Gigante -->
-                <div class="catalog-controls reveal">
-                    <div class="search-box">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" id="search-input" placeholder="Buscar productos por nombre o categoría...">
+        <!-- Sidebar + Product Grid -->
+        <section class="section-padding">
+            <div class="container catalog-layout">
+                <!-- Left Filters Sidebar -->
+                <aside class="filters-sidebar" aria-label="Filtros del catálogo">
+                    <div class="filters-header">
+                        <h2 class="filters-title">
+                            <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+                            <span>Filtros</span>
+                        </h2>
+                        <button type="button" class="filters-reset" id="reset-filters-btn">Limpiar</button>
                     </div>
-                    <div class="filter-pills">
-                        <button class="filter-btn active" data-category="All">Todos</button>
-                        <button class="filter-btn" data-category="Herramientas">Herramientas</button>
-                        <button class="filter-btn" data-category="Plomería">Plomería</button>
-                        <button class="filter-btn" data-category="Pinturas">Pinturas</button>
-                    </div>
-                </div>
 
-                <!-- Grid de Productos -->
-                <div class="product-grid" id="product-grid">
-                    <!-- Los productos se inyectarán dinámicamente mediante script.js -->
+                    <div class="filter-group">
+                        <h3 class="filter-group-title">Categoría</h3>
+                        <div id="category-filters">
+                            <!-- Dinámico con contadores reales -->
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3 class="filter-group-title">Rango de precio</h3>
+                        <label class="filter-option">
+                            <span class="filter-option-left">
+                                <input type="radio" name="price" value="all" checked>
+                                <span>Todos los precios</span>
+                            </span>
+                        </label>
+                        <label class="filter-option">
+                            <span class="filter-option-left">
+                                <input type="radio" name="price" value="under-30">
+                                <span>Menos de $30.00</span>
+                            </span>
+                        </label>
+                        <label class="filter-option">
+                            <span class="filter-option-left">
+                                <input type="radio" name="price" value="30-60">
+                                <span>$30.00 – $60.00</span>
+                            </span>
+                        </label>
+                        <label class="filter-option">
+                            <span class="filter-option-left">
+                                <input type="radio" name="price" value="over-60">
+                                <span>Más de $60.00</span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3 class="filter-group-title">Promociones</h3>
+                        <label class="filter-option">
+                            <span class="filter-option-left">
+                                <input type="checkbox" id="offer-only-checkbox">
+                                <span>Solo artículos en oferta</span>
+                            </span>
+                        </label>
+                    </div>
+                </aside>
+
+                <!-- Results Area -->
+                <div>
+                    <div class="results-toolbar">
+                        <p class="results-count" id="results-count">Cargando productos...</p>
+                        <span class="badge badge-success">
+                            <span class="material-symbols-outlined" style="font-size:15px;"
+                                aria-hidden="true">storefront</span>
+                            <span>Retiro inmediato en Frailes II</span>
+                        </span>
+                    </div>
+
+                    <div class="product-grid cols-3" id="product-grid">
+                        <!-- Dinámico desde script.js -->
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer id="contacto">
-        <div class="container footer-content">
-            <div class="footer-col">
-                <a href="index.html" class="logo footer-logo">
-                    <i class="fa-solid fa-hammer"></i>
-                    Ferretería <span>Baret</span>
-                </a>
-                <p>Tu socio confiable en materiales y herramientas de construcción, proporcionando soluciones de plomería y entregas a domicilio oportunas.</p>
-            </div>
-            <div class="footer-col">
-                <h3>Enlaces Rápidos</h3>
-                <ul>
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="productos.html">Productos</a></li>
-                    <li><a href="servicios.html">Servicios</a></li>
-                    <li><a href="nosotros.html">Nosotros</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h3>Contacto</h3>
-                <ul>
-                    <li><i class="fa-solid fa-location-dot"></i> C/ Simón Bolívar #18, 101 Frailes II, Barrio Nuevo, Marginal Las Américas, Km 10½</li>
-                    <li><i class="fa-solid fa-phone"></i> (809) 598-8068</li>
-                    <li><i class="fa-solid fa-envelope"></i> ventas@ferreteriabaret.com</li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h3>Horario</h3>
-                <ul>
-                    <li>Lunes - Viernes: 8:00 AM - 6:00 PM</li>
-                    <li>Sábados: 8:00 AM - 5:00 PM</li>
-                    <li>Domingos: Cerrado</li>
-                </ul>
+    <!-- Footer -->
+    <footer id="contacto" class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="brand-mark" style="margin-bottom:12px;">
+                        <span class="brand-wordmark inverse">
+                            <span class="w-primary">Ferretería</span>
+                            <span class="w-accent">Baret</span>
+                        </span>
+                    </a>
+                    <p>Tu socio confiable en materiales y herramientas de construcción, proporcionando soluciones de
+                        plomería y entregas a domicilio oportunas.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="servicios.html">Servicios</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li>C/ Simón Bolívar #18, 101 Frailes II, Barrio Nuevo, Marginal Las Américas, Km 10½</li>
+                        <li><a href="tel:8095988068" class="footer-phone">(809) 598-8068</a></li>
+                        <li><a href="mailto:ventas@ferreteriabaret.com">ventas@ferreteriabaret.com</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Horario</h3>
+                    <ul>
+                        <li>Lunes - Viernes: 8:00 AM - 6:00 PM</li>
+                        <li>Sábados: 8:00 AM - 5:00 PM</li>
+                        <li>Domingos: Cerrado</li>
+                    </ul>
+                </div>
             </div>
         </div>
         <div class="footer-bottom">
@@ -126,46 +250,59 @@
     </footer>
 
     <!-- Toast Notification -->
-    <div id="toast" class="toast">Producto añadido al carrito</div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <!-- Cart Sidebar -->
+    <!-- Cart Drawer -->
     <div class="cart-overlay" id="cart-overlay"></div>
-    <div class="cart-sidebar" id="cart-sidebar">
+    <aside class="cart-sidebar" id="cart-sidebar" aria-label="Carrito de compras">
         <div class="cart-header">
             <h2>Tu Carrito</h2>
-            <button class="close-cart" id="close-cart"><i class="fa-solid fa-xmark"></i></button>
+            <button type="button" class="close-cart" id="close-cart" aria-label="Cerrar carrito">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
         </div>
         <div class="cart-items" id="cart-items">
-            <!-- Items will be injected here via JS -->
-            <div class="empty-cart-msg">Tu carrito está vacío</div>
+            <div class="empty-cart-msg">
+                <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+                <span>Tu carrito está vacío</span>
+            </div>
         </div>
         <div class="cart-footer">
             <div class="cart-total">
                 <span>Total:</span>
                 <span id="cart-total-price">$0.00</span>
             </div>
-            <div class="checkout-form" id="checkout-form" style="display: none; margin-top: 15px;">
-                <input type="text" id="checkout-nombre" placeholder="Nombre" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-family: inherit;">
-                <input type="text" id="checkout-apellido" placeholder="Apellido" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-family: inherit;">
-                <input type="tel" id="checkout-telefono" placeholder="Teléfono" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-family: inherit;">
+            <div class="checkout-form" id="checkout-form" style="display:none;">
+                <input type="text" id="checkout-nombre" class="form-control" placeholder="Nombre *" maxlength="80"
+                    autocomplete="given-name">
+                <input type="text" id="checkout-apellido" class="form-control" placeholder="Apellido *" maxlength="80"
+                    autocomplete="family-name">
+                <input type="tel" id="checkout-telefono" class="form-control" placeholder="Teléfono *" maxlength="30"
+                    autocomplete="tel">
             </div>
-            <p class="pickup-notice"><i class="fa-solid fa-store"></i> Retiro <strong>presencial</strong> en tienda únicamente</p>
+            <p class="pickup-notice">
+                <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+                <span>Retiro <strong>presencial</strong> en tienda únicamente</span>
+            </p>
             <div class="checkout-buttons">
-                <button class="btn btn-cotizar w-100" id="btn-cotizar"><i class="fa-solid fa-file-invoice"></i> Cotizar</button>
-                <button class="btn btn-factura w-100" id="btn-factura"><i class="fa-solid fa-receipt"></i> Factura</button>
+                <button type="button" class="btn btn-cotizar" id="btn-cotizar">Cotizar</button>
+                <button type="button" class="btn btn-factura" id="btn-factura">Factura</button>
             </div>
         </div>
-    </div>
+    </aside>
 
     <!-- Floating WhatsApp Widget -->
     <div class="whatsapp-float">
-        <a href="https://wa.me/18095988068" target="_blank" class="whatsapp-btn" aria-label="Chat en WhatsApp">
-            <i class="fa-brands fa-whatsapp"></i>
+        <a href="https://wa.me/18095988068" target="_blank" rel="noopener noreferrer" class="whatsapp-btn"
+            aria-label="Chat en WhatsApp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
         </a>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-client.js"></script>
-    <script src="script.js"></script>
+    <script src="js/security.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/script.js"></script>
 </body>
+
 </html>

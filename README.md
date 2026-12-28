@@ -1,39 +1,55 @@
-# 🛠️ Ferretería Baret — Sitio Web Oficial & Panel de Control
+# Ferretería Baret — Sitio Web Oficial & Panel de Control
 
-Bienvenido al repositorio oficial de **Ferretería Baret**, ubicada en **Los Frailes 2do, Santo Domingo Este, República Dominicana**. Este proyecto es una plataforma web moderna, rápida e interactiva para la consulta de productos de construcción, plomería, herramientas y servicios para el hogar.
-
----
-
-## 📌 Características Principales
-
-- 🛒 **Catálogo de Productos en Tiempo Real**: Visualización dinámica de productos, marcas, ofertas y recomendados.
-- 📱 **Pedidos Directos por WhatsApp**: Generación automática de cotizaciones y facturas enviadas directamente al WhatsApp del negocio (`(809) 598-8068`).
-- ⚡ **Base de Datos en la Nube con Supabase**: Sincronización instantánea de productos e inventario.
-- 🔐 **Panel de Administración (`/admin.html`)**: Gestión CRUD (Crear, Leer, Actualizar y Eliminar) de productos, marcas y administradores.
-- 🚀 **Despliegue Continuo en Vercel**: Alojamiento optimizado con despliegue automático desde GitHub.
-- 🎯 **Optimización SEO y Redes Sociales**: Meta etiquetas Open Graph, schema `HardwareStore` en JSON-LD, `sitemap.xml` y `robots.txt`.
+Plataforma web oficial de **Ferretería Baret**, ubicada en **Los Frailes 2do, Santo Domingo Este, República Dominicana**. Rediseñada con el sistema visual **Workshop Cobalt** y reforzada con controles de seguridad.
 
 ---
 
-## 🛠️ Tecnologías Utilizadas
+## Estructura del Proyecto
 
-- **Frontend**: HTML5 Semántico, Vanilla CSS3 (Variables, Grid, Flexbox, Animations), JavaScript ES6+.
-- **Backend / Database**: [Supabase](https://supabase.com) (PostgreSQL & Client SDK v2).
-- **Hosting**: [Vercel](https://vercel.com).
-- **Iconos y Fuentes**: Font Awesome 6, Google Fonts (Inter & Montserrat).
+```text
+Ferreteria/
+├── index.html          # Página de inicio (hero, ofertas, recomendados, marcas)
+├── productos.html      # Catálogo con búsqueda, filtros y ordenamiento
+├── producto.html       # Detalle de producto dinámico (?id=...)
+├── servicios.html      # Servicios y formulario de presupuesto por WhatsApp
+├── nosotros.html       # Misión, visión, valores e historia
+├── admin.html          # Panel administrativo seguro (noindex)
+├── favicon.svg         # Ícono del sitio
+├── robots.txt          # Directivas SEO (excluye /admin, /sql y /referencia)
+├── sitemap.xml         # Mapa del sitio SEO
+├── vercel.json         # Cabeceras HTTP de seguridad (CSP, HSTS, X-Frame-Options)
+├── .vercelignore       # Excluye referencia/, sql/ y README.md del despliegue
+├── css/
+│   └── styles.css      # Estilos del sistema Workshop Cobalt
+├── js/
+│   ├── security.js     # Anti-XSS, validación de URLs/archivos, PBKDF2, lockout
+│   ├── supabase-client.js # Conexión a Supabase
+│   ├── script.js       # Lógica de tienda, catálogo, detalle y carrito
+│   └── admin.js        # Lógica del panel administrativo
+├── img/                # Imágenes optimizadas de la tienda y productos
+├── sql/
+│   └── supabase-security.sql # Políticas RLS y validaciones en Supabase
+└── referencia/         # Archivos de referencia del diseño (no se publican)
+```
 
 ---
 
-## 📍 Ubicación y Horarios
+## Seguridad Implementada
 
-- **Dirección**: Los Frailes 2do, Santo Domingo Este, República Dominicana.
+- Autenticación principal con **Supabase Auth** + políticas **RLS** en base de datos (`sql/supabase-security.sql`).
+- Respaldo local cifrado con **PBKDF2-SHA256** (100,000 iteraciones y sal aleatoria).
+- Protección **anti fuerza bruta** (5 intentos fallidos = bloqueo por 5 minutos).
+- Cierre automático de sesión por inactividad (**30 minutos**).
+- Defensa **anti-XSS** (escape de HTML, validación de URLs, bloqueo de imágenes SVG, sin `onclick=` ni `onerror=` en línea).
+- Cabeceras HTTP estrictas en `vercel.json` (CSP sin `'unsafe-inline'` en `script-src`, HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`).
+
+---
+
+## Ubicación y Horarios
+
+- **Dirección**: C/ Simón Bolívar #18, 101 Frailes II, Barrio Nuevo, Marginal Las Américas, Km 10½, Santo Domingo Este.
 - **Teléfono / WhatsApp**: [(809) 598-8068](https://wa.me/18095988068)
 - **Horario**:
   - Lunes a Viernes: 8:00 AM - 6:00 PM
   - Sábados: 8:00 AM - 5:00 PM
-
----
-
-## 📄 Licencia
-
-Este proyecto es propiedad de **Ferretería Baret**. Todos los derechos reservados.
+  - Domingos: Cerrado
