@@ -540,6 +540,13 @@ button {
     font-size: 20px;
 }
 
+.brand-icon-box img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+}
+
 .brand-wordmark {
     display: inline-flex;
     align-items: baseline;
